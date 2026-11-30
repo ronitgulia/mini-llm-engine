@@ -10,7 +10,7 @@ Status: work in progress, built step by step.
 ## Roadmap
 
 - [x] Project setup (Python, virtual environment, PyTorch, Git)
-- [ ] Inspect a real model: config, weights and tokenizer
+- [x] Inspect a real model: config, weights and tokenizer
 - [ ] Re-implement the transformer and match Hugging Face outputs exactly
 - [ ] Text generation loop with a KV cache
 - [ ] Benchmarks: tokens/sec and latency
