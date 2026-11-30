@@ -3,3 +3,4 @@ transformers
 safetensors
 pytest
 huggingface_hub
+tokenizers
