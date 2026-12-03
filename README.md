@@ -19,6 +19,15 @@ Status: work in progress, built step by step.
 - [ ] Triton / CUDA kernels
 - [ ] Comparison with vLLM and a write-up
 
+## Project layout
+
+    engine/     our own implementation of the model (does not use the transformers library)
+    tests/      checks that our engine matches the official Hugging Face model
+    scripts/    helper scripts: download the model, inspect weights and tokenizer
+    models/     downloaded model files (not stored in Git)
+
+Run the tests with `python -m pytest -v`.
+
 ## Setup (Windows, CPU)
 
     python -m venv .venv
