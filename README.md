@@ -12,6 +12,12 @@ Status: work in progress, built step by step.
 - [x] Project setup (Python, virtual environment, PyTorch, Git)
 - [x] Inspect a real model: config, weights and tokenizer
 - [ ] Re-implement the transformer and match Hugging Face outputs exactly
+  - [x] Weight loader
+  - [ ] RMSNorm
+  - [ ] RoPE (rotary position embedding)
+  - [ ] Attention (with grouped key/value heads)
+  - [ ] MLP
+  - [ ] Full model: one forward pass matches the official logits
 - [ ] Text generation loop with a KV cache
 - [ ] Benchmarks: tokens/sec and latency
 - [ ] Continuous batching and paged attention
