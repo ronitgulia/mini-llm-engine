@@ -13,7 +13,7 @@ Status: work in progress, built step by step.
 - [x] Inspect a real model: config, weights and tokenizer
 - [ ] Re-implement the transformer and match Hugging Face outputs exactly
   - [x] Weight loader
-  - [ ] RMSNorm
+  - [x] RMSNorm
   - [ ] RoPE (rotary position embedding)
   - [ ] Attention (with grouped key/value heads)
   - [ ] MLP
