@@ -14,7 +14,7 @@ Status: work in progress, built step by step.
 - [ ] Re-implement the transformer and match Hugging Face outputs exactly
   - [x] Weight loader
   - [x] RMSNorm
-  - [ ] RoPE (rotary position embedding)
+  - [x] RoPE (rotary position embedding)
   - [ ] Attention (with grouped key/value heads)
   - [ ] MLP
   - [ ] Full model: one forward pass matches the official logits
