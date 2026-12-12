@@ -46,3 +46,32 @@ def test_rope_only_relative_distance_matters():
     assert torch.allclose(score(3, 1), score(10, 8), atol=1e-3)
     # words 3 and 2 are only 1 apart: different score
     assert not torch.allclose(score(3, 1), score(3, 2), atol=1e-3)
+
+
+def test_rope_matches_official(config, reference):
+    # only this test needs the official function, so we import it here
+    from transformers.models.llama.modeling_llama import apply_rotary_pos_emb
+
+    torch.manual_seed(0)
+    n_heads = config["num_attention_heads"]      # 9 query heads
+    n_kv_heads = config["num_key_value_heads"]   # 3 key heads
+    head_dim = config["hidden_size"] // n_heads  # 576 // 9 = 64
+    theta = config["rope_theta"]                 # 100000
+    seq = 11
+
+    q = torch.randn(2, n_heads, seq, head_dim)     # 2 texts, 9 heads, 11 tokens, 64 numbers
+    k = torch.randn(2, n_kv_heads, seq, head_dim)  # 2 texts, 3 heads, 11 tokens, 64 numbers
+
+    # official side: the model's own rotary module and its own apply function
+    position_ids = torch.arange(seq)[None, :].expand(2, -1)
+    with torch.no_grad():
+        official_cos, official_sin = reference.model.rotary_emb(q, position_ids)
+        official_q, official_k = apply_rotary_pos_emb(q, k, official_cos, official_sin)
+
+    # our side
+    cos, sin = rope_cos_sin(torch.arange(seq), head_dim, theta)
+
+    assert torch.allclose(cos, official_cos[0], atol=1e-6)
+    assert torch.allclose(sin, official_sin[0], atol=1e-6)
+    assert torch.allclose(apply_rope(q, cos, sin), official_q, atol=1e-5)
+    assert torch.allclose(apply_rope(k, cos, sin), official_k, atol=1e-5)
