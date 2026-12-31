@@ -15,7 +15,7 @@ Status: work in progress, built step by step.
   - [x] Weight loader
   - [x] RMSNorm
   - [x] RoPE (rotary position embedding)
-  - [ ] Attention (with grouped key/value heads)
+  - [x] Attention (with grouped key/value heads)
   - [ ] MLP
   - [ ] Full model: one forward pass matches the official logits
 - [ ] Text generation loop with a KV cache
