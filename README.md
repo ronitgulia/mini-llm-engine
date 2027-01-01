@@ -16,7 +16,7 @@ Status: work in progress, built step by step.
   - [x] RMSNorm
   - [x] RoPE (rotary position embedding)
   - [x] Attention (with grouped key/value heads)
-  - [ ] MLP
+  - [x] MLP
   - [ ] Full model: one forward pass matches the official logits
 - [ ] Text generation loop with a KV cache
 - [ ] Benchmarks: tokens/sec and latency
